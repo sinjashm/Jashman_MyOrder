@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct Jashman_MyOrderApp: App {
+    let persistence = Persistance()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(\.managedObjectContext, persistence.container.viewContext)
         }
     }
 }
